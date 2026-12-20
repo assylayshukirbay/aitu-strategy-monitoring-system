@@ -54,3 +54,40 @@ Development tasks and progress are tracked in YouTrack.
 The project documentation, architecture diagrams, interactive interface prototype, and verification plan have been prepared for the first pre-defense.
 
 The full application is planned for subsequent development stages.
+
+
+## Capstone Project – PA1
+
+### Problem Definition and Related Work
+
+The Capstone Project continues the existing individual diploma project: Development of an Automated System for Monitoring and Controlling the Implementation of the AITU Development Strategy.
+
+### Deliverables
+
+- Project proposal and charter
+- Evidence of relevance
+- Literature review
+- Existing system comparison
+- Technology comparison
+- MVP scope and measurable success criteria
+- AI Use Statement
+
+### Documentation
+
+- [PA1 Report](docs/PA1_Assylay_Shukirbay_Capstone_Project.docx)
+- [AI Use Log](docs/ai-log.md)
+
+### Current Status
+
+The first pre-defense was accepted. The existing demonstration prototype will be extended into a functional database-backed web application during the Capstone Project.
+
+### Planned Technologies
+
+- Python / Django
+- PostgreSQL
+- HTML, CSS, JavaScript
+- Chart.js
+
+### Submission Tag
+
+`pa1` (to be created after merging the PA1 documentation).
