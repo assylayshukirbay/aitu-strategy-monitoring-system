@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% load ui %}{% block auth %}
+<section class="login"><div class="blue"><div class="pattern"></div><div><small>ASTANA IT UNIVERSITY</small><h1>{% t 'Development strategy' 'Стратегия развития' %}<br>2026–2030</h1></div></div>
+<div class="access"><h1>{% t 'Sign in' 'Вход в систему' %}</h1><p>{% t 'Use your local demo account.' 'Используйте локальную учебную запись.' %}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>{% t 'Sign in' 'Войти' %}</button></form></div></section>{% endblock %}

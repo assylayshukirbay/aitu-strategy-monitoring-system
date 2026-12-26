@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="242" viewBox="0 0 1000 242"><rect width="1000" height="242" fill="white"/>
+<rect x="4" y="4" width="991" height="234" rx="8" stroke="#7996b3" stroke-width="2" fill="#f7faff"/>
+<text x="500" y="37.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#183553">Local development host</text>
+<rect x="25" y="102" width="217" height="75" rx="8" stroke="#7996b3" stroke-width="2" fill="#eef5fb"/>
+<text x="133.5" y="133.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#173b5c">Browser</text>
+<text x="133.5" y="161.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#164e69">EN / RU</text>
+<rect x="350" y="102" width="263" height="75" rx="8" stroke="#7996b3" stroke-width="2" fill="#163c61"/>
+<text x="481.5" y="133.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="white">Django server</text>
+<text x="481.5" y="161.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="white">127.0.0.1:8000</text>
+<rect x="737" y="55" width="237" height="75" rx="8" stroke="#7996b3" stroke-width="2" fill="#eef5fb"/>
+<text x="855.5" y="86.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#173b5c">SQLite</text>
+<text x="855.5" y="114.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#164e69">Default file</text>
+<rect x="737" y="149" width="237" height="75" rx="8" stroke="#7996b3" stroke-width="2" fill="#eef5fb"/>
+<text x="855.5" y="180.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#173b5c">PostgreSQL</text>
+<text x="855.5" y="208.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#164e69">Optional service</text>
+<line x1="242" x2="350" y1="140" y2="140" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(350 140) rotate(0.0)" fill="#456787"/>
+<text x="296" y="123.94" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="400" fill="#183553">HTTP</text>
+<line x1="613" x2="737" y1="126" y2="90" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(737 90) rotate(-16.189206257026942)" fill="#456787"/>
+<line x1="613" x2="737" y1="157" y2="189" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(737 189) rotate(14.470294100065887)" fill="#456787"/>
+<text x="681" y="144.94" font-family="DejaVu Sans" font-size="18" text-anchor="middle" font-weight="400" fill="#183553">ORM</text>
+</svg>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load ui %}{% block app %}
+<div class="row"><h1>{% if page == 'home' %}{% t 'Strategy overview' 'Обзор стратегии' %}{% elif page == 'kpis' %}{% t 'KPI register' 'Реестр KPI' %}{% else %}{% t 'Annual report' 'Годовой отчёт' %}{% endif %}</h1>
+{% if page == 'reports' %}<a class="btn" href="/export/?{{ params.urlencode }}">{% t 'Download CSV' 'Скачать CSV' %}</a>{% elif role == 'strategy' %}<a class="plain" href="/new/goal/">{% t 'New goal' 'Новая цель' %}</a><a class="btn" href="/new/kpi/">+ {% t 'New KPI' 'Новый KPI' %}</a>{% endif %}</div>
+<form class="filters">
+<label>{% t 'Year' 'Год' %}<select name="year">{% for y in years %}<option {% if y == year %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></label>
+<label>{% t 'Department' 'Отдел' %}<select name="department"><option value="">{% t 'All departments' 'Все отделы' %}</option>{% for d in deps %}<option value="{{ d.pk }}" {% if params.department == d.pk|stringformat:'s' %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label>
+<label>{% t 'Goal' 'Цель' %}<select name="goal"><option value="">{% t 'All goals' 'Все цели' %}</option>{% for d in goals %}<option value="{{ d.pk }}" {% if params.goal == d.pk|stringformat:'s' %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label>
+<label>{% t 'Status' 'Статус' %}<select name="status"><option value="">{% t 'All statuses' 'Все статусы' %}</option>{% for v,t in states.items %}<option value="{{ v }}" {% if params.status == v %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+<label>{% t 'Search' 'Поиск' %}<input type="search" name="q" value="{{ params.q }}" placeholder="{% t 'Name or code' 'Код или название' %}"></label>
+<button>{% t 'Apply' 'Применить' %}</button><a href="{{ request.path }}">{% t 'Reset' 'Сбросить' %}</a></form>
+{% if page != 'kpis' %}<div class="numbers"><div>{% t 'Indicators' 'Показатели' %}<b>{{ rows|length }}</b></div><div>{% t 'Reported' 'Занесено' %}<b>{{ reported }}</b></div><div>{% t 'Achieved or completed' 'Достигнуто или завершено' %}<b>{{ met }}</b></div><div>{% t 'Without actuals' 'Без результата' %}<b>{{ missing }}</b></div></div>{% endif %}
+{% if page == 'home' and rows %}<div class="panel"><h2>{% t 'Reporting coverage by department' 'Заполнение данных по отделам' %}</h2><div class="chart"><canvas id="chart"></canvas></div></div>
+{{ chart|json_script:"data" }}<script src="/static/chart.umd.min.js"></script>
+<script>const d=JSON.parse(document.querySelector('#data').textContent);new Chart(document.querySelector('#chart'),{type:'bar',data:{labels:d.map(x=>x[0]),datasets:[{label:"{% t 'Reported' 'Занесено' %}",data:d.map(x=>x[1]),backgroundColor:'#1375bc'},{label:"{% t 'Without actuals' 'Без результата' %}",data:d.map(x=>x[2]),backgroundColor:'#ccdeec'}]},options:{animation:false,maintainAspectRatio:false,indexAxis:'y',barThickness:19,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},scales:{x:{stacked:true,ticks:{precision:0}},y:{stacked:true,grid:{display:false}}}}})</script>{% endif %}
+<div class="panel"><h2>{% if page == 'home' %}{% t 'Needs review' 'Требуют внимания' %} ({{ attention|length }}){% else %}{% t 'Indicators' 'Показатели' %} ({{ rows|length }}){% endif %} · {{ year }}</h2>
+{% if page == 'home' %}{% include 'table.html' with items=attention %}{% else %}{% include 'table.html' with items=rows %}{% endif %}</div>
+{% endblock %}

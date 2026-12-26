@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load ui %}{% block app %}
+<div class="panel entry"><h1>{{ title }}</h1>
+{% if r %}<p>{{ r.year }} · {{ r.kpi.code }} · {% t 'Target' 'План' %} {{ r.plan }} · {% t 'Actual' 'Факт' %} {{ r.fact }}</p><p>{% t 'A blank entry clears this value.' 'Пустое поле удаляет значение.' %} {% if r.kpi.ceiling %}0–{{ r.kpi.ceiling }}%{% elif r.kpi.kind == 'count' %}{% t 'Whole numbers only.' 'Только целые числа.' %}{% endif %}</p>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<div class="row"><button>{% t 'Save' 'Сохранить' %}</button><a href="{% if r %}/item/{{ r.pk }}/{% else %}/kpis/{% endif %}">{% t 'Cancel' 'Отменить' %}</a></div></form>{% if form.instance.pk and not form.instance.source %}<p><a href="/discard/{{ form.instance.pk }}/">{% t "Delete empty draft" "Удалить пустой черновик" %}</a></p>{% endif %}</div>
+{% endblock %}

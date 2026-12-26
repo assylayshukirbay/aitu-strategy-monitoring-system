@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load ui %}{% block app %}
+<a href="/kpis/?year={{ r.year }}">← {% t 'KPI register' 'Реестр KPI' %}</a>
+<div class="row"><h1>{{ r.kpi }}</h1>{% if role == 'strategy' %}<a href="/edit/{{ r.kpi.pk }}/">{% t 'Rename' 'Переименовать' %}</a><a class="btn" href="target/">{% t 'Edit target' 'Изменить план' %} · {{ r.year }}</a>{% elif role == 'unit' %}<a class="btn" href="actual/">{% t 'Enter result' 'Внести результат' %} · {{ r.year }}</a>{% endif %}</div>
+<p>{{ r.kpi.code }} · {{ r.kpi.department }} · {{ r.kpi.goal }}</p>
+<p>{% t 'Initial plan reference' 'Источник исходного плана' %} — {{ r.kpi.source|default:"—" }}. {% if r.kpi.kind == 'stage' %}{% t 'Milestone' 'Этап' %}{% elif r.kpi.direction == 'up' %}{% t 'Higher is better' 'Чем больше, тем лучше' %}{% else %}{% t 'Lower is better' 'Чем меньше, тем лучше' %}{% endif %}</p>
+<div class="panel scroll"><h2>{% t 'Annual results' 'Результаты по годам' %}</h2><table><thead><tr><th>{% t 'Year' 'Год' %}</th><th>{% t 'Target' 'План' %}</th><th>{% t 'Actual' 'Факт' %}</th><th>Δ</th><th>{% t 'Status' 'Статус' %}</th><th>{% t 'Last edit' 'Изменено' %}</th></tr></thead><tbody>
+{% for x in history %}<tr {% if x.pk == r.pk %}class="focus"{% endif %}><td><a href="/item/{{ x.pk }}/">{{ x.year }}</a></td><td>{{ x.plan }}</td><td>{{ x.fact }}</td><td>{{ x.delta }}</td><td><span class="badge {{ x.status }}">{{ x.label }}</span></td><td>{% if x.author %}{{ x.author }} · {{ x.updated|date:"d.m.Y H:i" }}{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<p>{% t 'Select a year to open that record. Δ = actual minus target.' 'Выберите год для работы с записью. Δ = факт минус план.' %}</p>{% endblock %}

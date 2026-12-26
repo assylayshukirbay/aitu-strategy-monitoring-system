@@ -1,0 +1,19 @@
+﻿Code,KPI,Department,Year,Target,Demo actual,Status,Source
+CS-4.2.1,Smart classrooms,Campus services,2026,—,—,No target,§6.3 / 62 / 4.2.1
+CS-4.3.1,Residence halls with smart access,Campus services,2026,1,1,Achieved,§6.3 / 63 / 4.3.1
+CS-4.3.3,Automate residence allocation and moves,Campus services,2026,Completed,In progress,In progress,§6.3 / 63 / 4.3.3
+CS-4.3.6,Emergency notification coverage,Campus services,2026,20%,24%,Achieved,§6.3 / 63 / 4.3.6
+CS-4.3.7,Student satisfaction with infrastructure,Campus services,2026,70%,72%,Achieved,§6.3 / 63 / 4.3.7
+ED-1.1.1,New future-oriented programmes,Academic affairs,2026,7,8,Achieved,§6.3 / 53 / 1.1.1
+ED-1.1.2,AI-based courses in curricula,Academic affairs,2026,2%,1.8%,Off target,§6.3 / 53 / 1.1.2
+ED-1.5.2,New non-formal education courses,Academic affairs,2026,7,7,Achieved,§6.3 / 54 / 1.5.2
+ED-1.5.3,Non-formal course participants,Academic affairs,2026,150,137,Off target,§6.3 / 54 / 1.5.3
+ED-1.6.2,Undergraduates in dual education,Academic affairs,2026,30,—,Not reported,§6.3 / 54 / 1.6.2
+ED-1.6.3,Student satisfaction with education,Academic affairs,2026,70%,78%,Achieved,§6.3 / 54 / 1.6.3
+ED-1.7.1,Employment within one year of graduation,Academic affairs,2026,90%,92%,Achieved,§6.3 / 54 / 1.7.1
+ED-1.7.2,Graduates in leadership positions,Academic affairs,2026,40,39,Off target,§6.3 / 54 / 1.7.2
+RS-1.1.1,National research grants in progress,Research office,2026,20,23,Achieved,§6.3 / 56 / 1.1.1
+RS-1.1.2,Eligible Q1–Q3 WoS/Scopus articles,Research office,2026,150,154,Achieved,§6.3 / 56 / 1.1.2
+RS-1.4.2,Qualifying university start-ups,Research office,2026,2,—,Not reported,§6.3 / 57 / 1.4.2
+RS-1.4.3,Commercialisation projects in progress,Research office,2026,5,4,Off target,§6.3 / 57 / 1.4.3
+SIM-01,Response time in days (demo),Campus services,2026,5,3,Achieved,SIM

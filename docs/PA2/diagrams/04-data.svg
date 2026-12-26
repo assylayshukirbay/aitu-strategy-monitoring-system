@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320"><rect width="1000" height="320" fill="white"/>
+<rect x="4" y="5" width="251" height="113" rx="8" stroke="#7996b3" stroke-width="2" fill="#eff5fb"/>
+<text x="129" y="33.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#183553">Goal</text>
+<line x1="4" x2="255" y1="48" y2="48" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<text x="129" y="74.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">id • names</text>
+<text x="129" y="103.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">Strategic objective</text>
+<rect x="374" y="5" width="251" height="113" rx="8" stroke="#7996b3" stroke-width="2" fill="#eff5fb"/>
+<text x="499" y="33.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#183553">KPI</text>
+<line x1="374" x2="625" y1="48" y2="48" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<text x="499" y="74.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">code • kind • rule</text>
+<text x="499" y="103.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">goal_id • department_id</text>
+<rect x="744" y="5" width="251" height="113" rx="8" stroke="#7996b3" stroke-width="2" fill="#eff5fb"/>
+<text x="869" y="33.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#183553">Annual</text>
+<line x1="744" x2="995" y1="48" y2="48" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<text x="869" y="74.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">kpi_id • year • author_id</text>
+<text x="869" y="103.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">target • actual • updated</text>
+<rect x="4" y="200" width="251" height="113" rx="8" stroke="#7996b3" stroke-width="2" fill="#eff5fb"/>
+<text x="129" y="228.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#183553">Department</text>
+<line x1="4" x2="255" y1="243" y2="243" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<text x="129" y="269.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">id • names</text>
+<text x="129" y="298.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">Assigned unit</text>
+<rect x="374" y="200" width="251" height="113" rx="8" stroke="#7996b3" stroke-width="2" fill="#eff5fb"/>
+<text x="499" y="228.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#183553">Profile</text>
+<line x1="374" x2="625" y1="243" y2="243" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<text x="499" y="269.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">user_id • role</text>
+<text x="499" y="298.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">department_id (optional)</text>
+<rect x="744" y="200" width="251" height="113" rx="8" stroke="#7996b3" stroke-width="2" fill="#eff5fb"/>
+<text x="869" y="228.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#183553">User</text>
+<line x1="744" x2="995" y1="243" y2="243" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<text x="869" y="269.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">id • username</text>
+<text x="869" y="298.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">Django account</text>
+<line x1="255" x2="374" y1="61" y2="61" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(374 61) rotate(0.0)" fill="#456787"/>
+<text x="314.5" y="48.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">1 : N</text>
+<line x1="625" x2="744" y1="61" y2="61" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(744 61) rotate(0.0)" fill="#456787"/>
+<text x="684.5" y="48.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">1 : N</text>
+<line x1="255" x2="374" y1="258" y2="258" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(374 258) rotate(0.0)" fill="#456787"/>
+<text x="314.5" y="245.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">0..1 : N</text>
+<line x1="744" x2="625" y1="258" y2="258" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(625 258) rotate(180.0)" fill="#456787"/>
+<text x="684.5" y="245.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">1 : 0..1</text>
+<line x1="212" x2="435" y1="200" y2="118" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(435 118) rotate(-20.189131450236815)" fill="#456787"/>
+<text x="227" y="162.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">1 : N</text>
+<line x1="795" x2="795" y1="200" y2="118" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(795 118) rotate(-90.0)" fill="#456787"/>
+<text x="897" y="165.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">0..1 : N</text>
+</svg>

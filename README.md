@@ -1,60 +1,56 @@
 # AITU Strategy Monitoring System
 
-**Diploma Project | Astana IT University**
+Individual Software Engineering diploma project · Astana IT University · SE-2406  
+Assylay Shukirbay · Supervisor Aliya Katyetova
 
-**Student:** Assylay Shukirbay  
-**Group:** SE-2406  
-**Supervisor:** Aliya Katyetova  
-**Project Type:** Individual
+## PA2 · Project Plan, Requirements and Design
 
-## About the Project
+This local Django proof of concept follows annual targets and department results for selected indicators from AITU’s 2026–2030 strategy. It includes English and Russian screens, a five-year register, a coverage chart, scoped forms and a filtered CSV export. Earlier materials remain in `prototype/` and `diagrams/`.
 
-The AITU Strategy Monitoring System is a diploma project aimed at developing a centralized platform for monitoring the implementation of Astana IT University's Development Strategy for 2026–2030.
+- [PA2 Word report](docs/PA2/PA2_Assylay_Shukirbay.docx) · [SRS](docs/PA2/srs.md) · [Backlog](docs/PA2/backlog.md)
+- [Architecture and editable diagrams](docs/PA2/architecture.md) · [Decisions](docs/PA2/adr/) · [Screenshots](docs/PA2/ux/)
+- [Acceptance protocol](docs/PA2/verification.md) · [Observed results](docs/PA2/results.md) · [Automated tests](tests/test_monitoring.py)
+- [Effort and sprints](docs/PA2/schedule.md) · [Risks](docs/PA2/risks.md) · [Feedback](docs/PA2/feedback.md) · [AI log](docs/ai-log.md)
+- [YouTrack](https://assylay.youtrack.cloud/projects/AITUSM/issues) · Intended submission tag `pa2`
 
-The system is intended to help university staff manage strategic goals, track key performance indicators (KPIs), compare annual targets with actual results, and prepare monitoring reports.
+## Local setup
 
-## Main Features
+Tested on Python 3.12. From the folder containing requirements.txt, create a virtual environment and select its Python interpreter. In Windows PowerShell run the following commands.
 
-The planned system will support management of strategic goals and KPIs, tracking of annual targets and actual results, KPI validation and calculation, dashboards, reporting, user authentication, and role-based access control.
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe src/manage.py migrate
+.\.venv\Scripts\python.exe src/manage.py seed_demo
+.\.venv\Scripts\python.exe src/manage.py runserver 127.0.0.1:8000
+```
 
-## Intended Users
+On Linux or macOS run `python3 -m venv .venv` and substitute `.venv/bin/python` for the Windows interpreter above. Visit [the local application](http://127.0.0.1:8000/). Stop with Ctrl+C. After setup, only the server command is needed. Use local demonstration credentials only.
 
-The system is designed for strategy monitoring staff, department representatives, university management, and system administrators.
+The seed prints a random password once for each newly created user. Save these privately. Running it again keeps existing users and results. Reset a password with `python src/manage.py changepassword unit` from the selected environment.
 
-## Technologies
+| Login | Exercise |
+|---|---|
+| strategy | Create a goal and KPI, rename it, open a year and edit a target. Only a new empty draft can be removed through Rename. |
+| unit | Search ED-1.1.1 in KPI register. Open 2026, enter 9, save and confirm the new status. Only Academic affairs is assigned initially. |
+| management | Read all units. Filter by year and department in Reports. Download CSV and compare with the table. |
+| admin | Use Administration to manage users, profiles and departments. Assign each non-superuser a profile. A unit representative also needs a department. |
 
-The proposed technology stack includes Python, Django, PostgreSQL, HTML, CSS, JavaScript, and Chart.js.
+For a milestone example, sign in as admin, change the unit profile to Campus services, sign out and reopen CS-4.3.3 as unit. Restore the original profile afterwards. The admin console is Django’s standard console. Only the monitoring screens use the custom two-language design.
 
-Technology choices will be finalized during development.
+## Verification
 
-## Repository Structure
+With the virtual environment selected, run `python src/manage.py check`, `python src/manage.py makemigrations --check --dry-run` and `python -m pytest -q` from the repository root. Pytest creates a separate database. The tests cover comparisons, range validation, roles, cross-unit access, drafts, reporting and session behaviour. Use the acceptance protocol for additional cases.
 
-- `docs/` — Project documentation and pre-defense report
-- `diagrams/` — System Context, Use Case, and Component diagrams with editable source files
-- `prototype/` — Interactive HTML prototype and screenshots
-- `tests/` — Verification plan, test cases, and evaluation materials
-- `src/` — Application source code during implementation
+SQLite is the default. For local PostgreSQL create an empty database owned by a dedicated user, copy `.env.example` to `.env` at the repository root, fill in the connection values and rerun migrate and seed_demo. A separate disposable test role needs permission to create a test database for pytest. Changing the engine does not copy data. Restart after changing settings.
 
-## Interactive Prototype
+## Data and limitations
 
-The current HTML prototype includes four screens: Dashboard, KPI Management, KPI Details, and Reports.
+The initial plan values are selected from section 6.3 of the [AITU development strategy](https://astanait.edu.kz/ru/about-aitu). See [source key](docs/PA2/srs.md) and [seed mapping](src/monitoring/management/commands/seed_demo.py). Only the initial targets reflect those tables. Results, ownership, local codes, translations and SIM-01 are illustrative. The [baseline](docs/PA2/baseline-2026.csv) uses a clean seed without edits. The default chart counts reporting coverage even when no target exists. Missing values and zero are distinct.
 
-To open the prototype, download `prototype/AITU_Strategy_Prototype.html` and open it in a web browser.
+For local study only. Debug mode is enabled. Never expose the server or commit credentials, local keys, database files, private documents or participant records. Use no university passwords. This is an independent student application. Institutional use, indicator mappings and branding require review.
 
-The prototype uses demonstration data. It does not currently include backend services, persistent storage, or real user authentication.
-
-## Project Management
-
-Development tasks and progress are tracked in YouTrack.
-
-**YouTrack Project:** [[project link]](https://assylay.youtrack.cloud/projects/AITUSM) 
-
-## Current Status
-
-The project documentation, architecture diagrams, interactive interface prototype, and verification plan have been prepared for the first pre-defense.
-
-The full application is planned for subsequent development stages.
-
+[Chart.js 4.5.1](https://www.chartjs.org/) is bundled locally under its [MIT licence](src/static/chart-license.md). AITU marks belong to the university. Visual references are [DU](https://du.astanait.edu.kz/) and [LMS](https://lms.astanait.edu.kz/). Source assets are [brand.jpg](https://du.astanait.edu.kz/assets/logo.jpg) and [the icon](https://du.astanait.edu.kz/logo192.png).
 
 ## Capstone Project – PA1
 
@@ -74,20 +70,6 @@ The Capstone Project continues the existing individual diploma project: Developm
 
 ### Documentation
 
-- [PA1 Report](docs/PA1_Assylay_Shukirbay_Capstone_Project.docx)
-- [AI Use Log](docs/ai-log.md)
+- [PA1 Report](docs/PA1_Assylay_Shukirbay_Capstone_Project%20%281%29.docx)
+- [AI Use Log](docs/ai-log%20%282%29.md)
 
-### Current Status
-
-The first pre-defense was accepted. The existing demonstration prototype will be extended into a functional database-backed web application during the Capstone Project.
-
-### Planned Technologies
-
-- Python / Django
-- PostgreSQL
-- HTML, CSS, JavaScript
-- Chart.js
-
-### Submission Tag
-
-`pa1` (to be created after merging the PA1 documentation).
