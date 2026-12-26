@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="211" viewBox="0 0 1000 211"><rect width="1000" height="211" fill="white"/>
+<rect x="5" y="9" width="282" height="75" rx="8" stroke="#7996b3" stroke-width="2" fill="#eef5fb"/>
+<text x="146.0" y="40.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#173b5c">Strategy staff</text>
+<text x="146.0" y="68.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#164e69">Goals and targets</text>
+<rect x="5" y="125" width="282" height="75" rx="8" stroke="#7996b3" stroke-width="2" fill="#eef5fb"/>
+<text x="146.0" y="156.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#173b5c">Department rep.</text>
+<text x="146.0" y="184.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#164e69">Unit results</text>
+<rect x="357" y="67" width="287" height="75" rx="8" stroke="#7996b3" stroke-width="2" fill="#163c61"/>
+<text x="500.5" y="98.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="white">AITU monitoring</text>
+<text x="500.5" y="126.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="white">2026–2030</text>
+<rect x="710" y="9" width="284" height="75" rx="8" stroke="#7996b3" stroke-width="2" fill="#eef5fb"/>
+<text x="852.0" y="40.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#173b5c">Management</text>
+<text x="852.0" y="68.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#164e69">Filtered reports</text>
+<rect x="710" y="125" width="284" height="75" rx="8" stroke="#7996b3" stroke-width="2" fill="#eef5fb"/>
+<text x="852.0" y="156.93" font-family="DejaVu Sans" font-size="21" text-anchor="middle" font-weight="700" fill="#173b5c">Administrator</text>
+<text x="852.0" y="184.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#164e69">Roles and accounts</text>
+<line x1="287" x2="357" y1="46" y2="86" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(357 86) rotate(29.74488129694222)" fill="#456787"/>
+<line x1="287" x2="357" y1="162" y2="122" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(357 122) rotate(-29.74488129694222)" fill="#456787"/>
+<line x1="644" x2="710" y1="86" y2="46" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(710 46) rotate(-31.218402764346376)" fill="#456787"/>
+<line x1="710" x2="644" y1="162" y2="122" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(644 122) rotate(-148.7815972356536)" fill="#456787"/>
+</svg>

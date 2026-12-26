@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="365" viewBox="0 0 1000 365"><rect width="1000" height="365" fill="white"/>
+<rect x="4" y="5" width="196" height="48" rx="8" stroke="#7996b3" stroke-width="2" fill="#eff5fb"/>
+<text x="102" y="35.6" font-family="DejaVu Sans" font-size="20" text-anchor="middle" font-weight="700" fill="#183553">Unit browser</text>
+<line x1="102" x2="102" y1="54" y2="356" stroke="#456787" stroke-dasharray="7,6" stroke-width="2.4"/>
+<rect x="256" y="5" width="196" height="48" rx="8" stroke="#7996b3" stroke-width="2" fill="#eff5fb"/>
+<text x="354" y="35.6" font-family="DejaVu Sans" font-size="20" text-anchor="middle" font-weight="700" fill="#183553">Django view</text>
+<line x1="354" x2="354" y1="54" y2="356" stroke="#456787" stroke-dasharray="7,6" stroke-width="2.4"/>
+<rect x="522" y="5" width="196" height="48" rx="8" stroke="#7996b3" stroke-width="2" fill="#eff5fb"/>
+<text x="620" y="35.6" font-family="DejaVu Sans" font-size="20" text-anchor="middle" font-weight="700" fill="#183553">Model / rules</text>
+<line x1="620" x2="620" y1="54" y2="356" stroke="#456787" stroke-dasharray="7,6" stroke-width="2.4"/>
+<rect x="797" y="5" width="196" height="48" rx="8" stroke="#7996b3" stroke-width="2" fill="#eff5fb"/>
+<text x="895" y="35.6" font-family="DejaVu Sans" font-size="20" text-anchor="middle" font-weight="700" fill="#183553">Database</text>
+<line x1="895" x2="895" y1="54" y2="356" stroke="#456787" stroke-dasharray="7,6" stroke-width="2.4"/>
+<line x1="102" x2="354" y1="87" y2="87" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(354 87) rotate(0.0)" fill="#456787"/>
+<text x="228.0" y="79.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">POST actual</text>
+<line x1="354" x2="895" y1="120" y2="120" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(895 120) rotate(0.0)" fill="#456787"/>
+<rect x="608" y="97" width="25" height="19" rx="0" stroke="white" stroke-width="2" fill="white"/>
+<text x="624.5" y="112.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">Get scoped row • lock on PostgreSQL</text>
+<line x1="895" x2="354" y1="153" y2="153" stroke="#456787" stroke-dasharray="7,6" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(354 153) rotate(180.0)" fill="#456787"/>
+<rect x="608" y="130" width="25" height="19" rx="0" stroke="white" stroke-width="2" fill="white"/>
+<text x="624.5" y="145.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">Annual row and KPI type</text>
+<line x1="354" x2="620" y1="186" y2="186" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(620 186) rotate(0.0)" fill="#456787"/>
+<text x="487.0" y="178.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">Validate actual</text>
+<line x1="354" x2="895" y1="219" y2="219" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(895 219) rotate(0.0)" fill="#456787"/>
+<rect x="608" y="196" width="25" height="19" rx="0" stroke="white" stroke-width="2" fill="white"/>
+<text x="624.5" y="211.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">Save actual, author and time</text>
+<line x1="354" x2="102" y1="252" y2="252" stroke="#456787" stroke-dasharray="7,6" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(102 252) rotate(180.0)" fill="#456787"/>
+<text x="228.0" y="244.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">Redirect to detail</text>
+<line x1="102" x2="354" y1="285" y2="285" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(354 285) rotate(0.0)" fill="#456787"/>
+<text x="228.0" y="277.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">GET detail</text>
+<line x1="354" x2="620" y1="318" y2="318" stroke="#456787" stroke-dasharray="none" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(620 318) rotate(0.0)" fill="#456787"/>
+<text x="487.0" y="310.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">Compute status</text>
+<line x1="354" x2="102" y1="351" y2="351" stroke="#456787" stroke-dasharray="7,6" stroke-width="2.4"/>
+<path d="M0 0L-13 -6L-13 6Z" transform="translate(102 351) rotate(180.0)" fill="#456787"/>
+<text x="228.0" y="343.27" font-family="DejaVu Sans" font-size="19" text-anchor="middle" font-weight="400" fill="#183553">Render result</text>
+</svg>
