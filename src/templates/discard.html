@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load ui %}{% block app %}
+<div class="panel entry"><h1>{% t 'Delete empty draft?' 'Удалить пустой черновик?' %}</h1>
+<p>{{ kpi.code }} · {{ kpi }}</p>
+<form method="post">{% csrf_token %}<div class="row"><button name="confirm" value="yes">{% t 'Delete draft' 'Удалить черновик' %}</button><a href="/kpis/">{% t 'Cancel' 'Отменить' %}</a></div></form></div>
+{% endblock %}
