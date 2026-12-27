@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block content %}
+{% if page == "people" %}
+<div class="top">
+    <h1>{% t "Users" "Пользователи" %}</h1>
+    <a class="btn" href="/people/new/">+ {% t "New user" "Новый пользователь" %}</a>
+</div>
+<section class="sheet scroll">
+    <table>
+        <thead><tr>
+            <th>{% t "Username" "Логин" %}</th><th>{% t "Role" "Роль" %}</th>
+            <th>{% t "Department" "Подразделение" %}</th><th>{% t "Status" "Статус" %}</th>
+            <th>{% t "Access" "Доступ" %}</th>
+        </tr></thead>
+        <tbody>
+        {% for person in people %}
+        <tr>
+            <td>{{ person.username }}<small>{{ person.get_full_name }}</small></td>
+            <td>{% if person.is_superuser %}{{ "admin"|role_text }}{% else %}{{ person.profile.role|role_text }}{% endif %}</td>
+            <td>{{ person.profile.department|default:"—" }}</td>
+            <td>{% if person.is_active %}<span class="badge met">{% t "Active" "Активен" %}</span>{% else %}{% t "Disabled" "Отключён" %}{% endif %}</td>
+            <td>{% if not person.is_staff and not person.is_superuser %}<a href="/people/{{ person.pk }}/">{% t "Edit" "Изменить" %}</a>{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% elif page == "departments" %}
+<div class="top">
+    <h1>{% t "Departments" "Подразделения" %}</h1>
+    <a class="btn" href="/departments/new/">+ {% t "New department" "Создать подразделение" %}</a>
+</div>
+<section>
+    {% for d in units %}
+    <a class="line" href="/departments/{{ d.pk }}/"><span>{{ d }} · {{ d.total }} KPI</span>{% t "Edit" "Изменить" %} →</a>
+    {% endfor %}
+</section>
+{% elif page == "roles" %}
+<h1>{% t "Roles & access" "Роли и доступ" %}</h1>
+<section>
+    <article><strong>{{ "unit"|role_text }}</strong>{% t "Enter and submit results for the assigned department." "Ввод и отправка данных только своего подразделения." %}</article>
+    <article><strong>{{ "strategy"|role_text }}</strong>{% t "Manage goals, indicators and targets. Review, return or approve results." "Управление целями, показателями и планом. Проверка, возврат или утверждение результатов." %}</article>
+    <article><strong>{{ "management"|role_text }}</strong>{% t "Read and export approved results across departments." "Просмотр и экспорт утверждённых результатов всех отделов." %}</article>
+    <article><strong>{{ "admin"|role_text }}</strong>{% t "Manage accounts and departments. Inspect activity without approving results." "Управление пользователями и отделами. Просмотр журнала без права утверждения." %}</article>
+    <a href="/people/">{% t "Manage users" "Управление пользователями" %} →</a>
+</section>
+{% else %}
+<h1>{% t "My profile" "Мой профиль" %}</h1>
+<section class="entry">
+    <h2>{{ user.get_full_name|default:user.username }}</h2>
+    <p>{{ user.username }} · {{ user.email }}</p>
+    <p>{{ role_name }} {% if user.profile.department %} · {{ user.profile.department }}{% endif %}</p>
+    <a class="btn outline" href="/profile/password/">{% t "Change password" "Изменить пароль" %}</a>
+</section>
+{% endif %}
+{% endblock %}

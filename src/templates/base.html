@@ -1,17 +1,70 @@
-{% load ui i18n static %}{% get_current_language as lang %}
-<!DOCTYPE html><html lang="{{ lang }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% t "Strategy monitoring" "Мониторинг стратегии" %} · AITU</title>
-<link rel="icon" href="/static/aitu.png"><link rel="stylesheet" href="/static/main.css"></head>
-<body><header><a href="/" class="logo"><img src="/static/brand.jpg" alt="Astana IT University"></a>
-<div class="brand">{% t 'Strategy monitoring' 'Мониторинг стратегии' %}<small>2026–2030</small></div>
-<div class="spacer"></div>
-<form action="/language/" method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="plain" name="language" value="{% t 'ru' 'en' %}">{% t 'RU' 'EN' %}</button></form>
-{% if role %}<span class="user">{{ user.username }}</span><form method="post" action="/logout/">{% csrf_token %}<button class="plain">{% t 'Sign out' 'Выйти' %}</button></form>{% endif %}</header>
-{% if role %}<div class="layout"><aside><nav><a href="/" class="{% if page == 'home' %}selected{% endif %}">{% t 'Overview' 'Обзор' %}</a>
-<a href="/kpis/" class="{% if page == 'kpis' %}selected{% endif %}">{% t 'KPI register' 'Реестр KPI' %}</a>
-<a href="/reports/" class="{% if page == 'reports' %}selected{% endif %}">{% t 'Reports' 'Отчёты' %}</a>
-{% if role == 'admin' %}<a href="/admin/">{% t 'Administration' 'Управление' %} ↗</a>{% endif %}</nav>
-<div class="role">{% t 'Access' 'Доступ' %}<b>{% if role == 'strategy' %}{% t 'Strategy staff' 'Отдел стратегии' %}{% elif role == 'unit' %}{{ user.profile.department }}{% elif role == 'management' %}{% t 'Management' 'Руководство' %}{% else %}{% t 'Administrator' 'Администратор' %}{% endif %}</b></div></aside>
-<main><div class="notice">{% t 'Training environment. Actual results and department assignments are simulated.' 'Учебная версия. Фактические значения и назначения отделов условные.' %}</div>
-{% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}
-{% block app %}{% endblock %}</main></div>{% else %}{% block auth %}{% endblock %}{% endif %}</body></html>
+{% load ui i18n %}
+{% get_current_language as lang %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% t "AITU Strategy Monitoring System" "Система мониторинга стратегии AITU" %}</title>
+    <link rel="stylesheet" href="/static/main.css?v=2.1">
+    <link rel="stylesheet" href="/static/dashboard.css?v=2.1">
+    <link rel="stylesheet" href="/static/notices.css?v=1">
+    <script defer src="/static/notices.js?v=1"></script>
+    <script defer src="/static/app.js?v=2.1"></script>
+</head>
+<body>
+    <header>
+        <button id="nav-toggle" aria-controls="sidebar" aria-label="{% t 'Toggle menu' 'Меню' %}">
+            <svg><use href="/static/icons.svg#menu"/></svg>
+        </button>
+        <a href="/"><img class="brand" alt="Astana IT University" src="/static/brand.jpg"></a>
+        <strong>{% t "AITU Strategy Monitoring System" "Система мониторинга стратегии AITU" %}</strong>
+        {% include "language.html" %}
+        <details id="notifications">
+            <summary aria-label="{% t 'Notifications' 'Уведомления' %}" aria-describedby="unread-count" title="{% t 'Notifications' 'Уведомления' %}">
+                <svg aria-hidden="true"><use href="/static/ui.svg#bell"/></svg>
+                <span id="unread-count" aria-live="polite" {% if not unread %}hidden{% endif %}>{{ unread }}</span>
+            </summary>
+            <div class="notice-panel">{% include "notice_panel.html" %}</div>
+        </details>
+        <details class="account">
+            <summary class="profile" aria-label="{% t 'My profile' 'Мой профиль' %}">
+                <b>{{ initials }}</b>
+                <span>{{ display_name }}<small>{{ affiliation }}</small></span>
+            </summary>
+            <div class="popup">
+                <a href="/profile/">{% t "My profile" "Мой профиль" %}</a>
+                {% if user.is_superuser %}
+                <a href="/admin/">{% t "Django admin" "Панель Django" %}</a>
+                {% endif %}
+                <a href="/profile/password/">{% t "Change password" "Изменить пароль" %}</a>
+                <form method="post" action="/logout/">{% csrf_token %}<button>{% t "Sign out" "Выйти" %}</button></form>
+            </div>
+        </details>
+    </header>
+    <div id="shade"></div>
+    <aside id="sidebar">
+        <nav>
+            {% for key,url,label in menu %}
+            <a href="{{ url }}" title="{{ label }}" aria-label="{{ label }}" {% if page == key %}aria-current="page"{% endif %}>
+                {% if key == "landing" %}<svg><use href="/static/ui.svg#layout-dashboard"/></svg>
+                {% else %}<svg><use href="/static/icons.svg#{{ key }}"/></svg>{% endif %}
+                <span>{{ label }}</span>
+                {% if key == 'queue' and queue_count %}<b>{{ queue_count }}</b>{% endif %}
+            </a>
+            {% endfor %}
+        </nav>
+        <div class="foot">
+            <small>{% t "Demo data" "Учебные данные" %}</small>
+            <form method="post" action="/logout/">
+                {% csrf_token %}
+                <button aria-label="{% t 'Sign out' 'Выйти' %}"><svg><use href="/static/icons.svg#logout"/></svg><span>{% t "Sign out" "Выйти" %}</span></button>
+            </form>
+        </div>
+    </aside>
+    <main class="workspace">
+        {% for msg in messages %}<p class="success" role="status">{{ msg }}</p>{% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

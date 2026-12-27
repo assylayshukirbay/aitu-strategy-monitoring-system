@@ -1,15 +1,8 @@
-# PA2 verification
+# Monitoring tests
 
-Run `python -m pytest -q` from the repository root after installation. See [executed checks](../docs/PA2/results.md) and [acceptance protocol](../docs/PA2/verification.md).
+Run `python -m pytest -q` using the project's virtual environment from the folder containing pytest.ini. Django creates a separate test database. PostgreSQL test users need permission to create databases.
 
-## Pre-defense test plan
+- test_monitoring.py covers the original PA2 rules, validation, access boundaries, CRUD and reporting.
+- test_review.py covers role-specific home pages, shared overview, management percentages, admin search, review transitions, revisions, role separation, activity, password recovery, exports and relaunch behaviour.
 
-The CSV cases below are the earlier manual plan. No automated result changes the status of a separate planned manual case.
-
-
-
-- `TEST_PLAN.md` — test approach, environments, evaluation procedure, and metrics.
-- `test_cases.csv` — 14 planned functional and validation test cases, including acceptance criteria and execution status.
-- `baseline_tasks.csv` — three standardized comparison tasks for spreadsheet and application workflows.
-- `evaluation_results_template.csv` — blank template for future measurements.
-
+Use START_HERE_RU.md for the manual demo.

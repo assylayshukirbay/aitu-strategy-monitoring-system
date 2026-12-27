@@ -1,0 +1,7 @@
+{% extends "auth.html" %}
+{% load ui %}
+{% block body %}
+<h1>{% t "Check the console" "Проверьте консоль" %}</h1>
+<p>{% t "If the account exists, its link is valid for 30 minutes. No email is sent outside this demo." "Если аккаунт существует, ссылка действительна 30 минут. Демо не отправляет писем во внешнюю сеть." %}</p>
+<a href="/login/">{% t "Back to sign in" "Вернуться ко входу" %}</a>
+{% endblock %}

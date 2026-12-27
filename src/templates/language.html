@@ -1,0 +1,13 @@
+{% load ui i18n %}
+{% get_current_language as lang %}
+<form method="post" action="/language/" class="language">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <svg><use href="/static/icons.svg#globe"/></svg>
+    <select aria-label="{% t 'Language' 'Язык' %}" name="language" data-auto>
+        <option value="en" {% if lang == "en" %}selected{% endif %}>English</option>
+        <option value="ru" {% if lang == "ru" %}selected{% endif %}>Русский</option>
+    </select>
+    <svg><use href="/static/icons.svg#arrow"/></svg>
+    <noscript><button>OK</button></noscript>
+</form>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block content %}
+<div class="top">
+    <h1>{% t "Notifications" "Уведомления" %}</h1>
+    {% if unread %}{% include "notice_read_all.html" %}{% endif %}
+</div>
+<section class="sheet notice-history">
+    {% for notice in notices %}
+        {% include "notice_row.html" %}
+    {% empty %}
+        <p>{% t "No notifications yet" "Уведомлений пока нет" %}</p>
+    {% endfor %}
+</section>
+{% if notices.has_other_pages %}
+<div class="row">
+    {% if notices.has_previous %}<a href="?p={{ notices.previous_page_number }}">← {% t "Previous" "Назад" %}</a>{% endif %}
+    <span>{{ notices.number }} / {{ notices.paginator.num_pages }}</span>
+    {% if notices.has_next %}<a href="?p={{ notices.next_page_number }}">{% t "Next" "Далее" %} →</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

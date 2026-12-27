@@ -1,0 +1,12 @@
+{% extends "auth.html" %}
+{% load ui %}
+{% block body %}
+<h1>{% t "Reset password" "Восстановить пароль" %}</h1>
+<p>{% t "Enter your demo email. The recovery link will appear in the local server console." "Введите демоадрес. Ссылка для восстановления появится в консоли локального сервера." %}</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="wide">{% t "Request link" "Получить ссылку" %}</button>
+</form>
+<a class="forgot" href="/login/">{% t "Back to sign in" "Вернуться ко входу" %}</a>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% load ui %}
+<div class="notice-heading" data-unread="{{ unread }}">
+    <b>{% t "Notifications" "Уведомления" %}</b>
+    {% if unread %}{% include "notice_read_all.html" %}{% endif %}
+</div>
+<div class="notice-feed">
+    {% for notice in recent_notices %}
+        {% include "notice_row.html" %}
+    {% empty %}
+        <p>{% t "No notifications yet" "Уведомлений пока нет" %}</p>
+    {% endfor %}
+</div>
+<a class="all-notices" href="/notifications/">{% t "All notifications" "Все уведомления" %} →</a>

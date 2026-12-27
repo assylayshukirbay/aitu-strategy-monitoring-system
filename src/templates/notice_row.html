@@ -1,0 +1,26 @@
+{% load ui %}
+{% with event=notice.event %}
+<form method="post" action="/notifications/{{ notice.pk }}/open/" class="notice-row">
+    {% csrf_token %}
+    <button {% if not notice.read_at %}class="unread"{% endif %}>
+        <span class="notice-text">
+            {% if not notice.read_at %}<span class="sr-unread">{% t "Unread." "Не прочитано." %}</span>{% endif %}
+            {% if notice.role == "management" %}
+                {% t "Report updated" "Отчёт обновлён" %}
+            {% elif event.action == "submit" %}
+                {% t "KPI submitted for review" "Поступил KPI на проверку" %}
+            {% elif event.action == "return" %}
+                {% t "Result returned for revision" "Результат возвращён на доработку" %}
+            {% elif event.action == "approve" %}
+                {% t "Result approved" "Результат утверждён" %}
+            {% elif event.action == "access" %}
+                {% t "User access changed" "Изменён доступ пользователя" %}
+            {% else %}
+                {{ event.action|action_text }}
+            {% endif %}
+        </span>
+        <span class="notice-subject">{{ event.subject }}</span>
+        <time datetime="{{ event.time|date:'c' }}">{{ event.time|date:"d.m.Y · H:i" }}</time>
+    </button>
+</form>
+{% endwith %}

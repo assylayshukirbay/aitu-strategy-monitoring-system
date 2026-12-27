@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block content %}
+<div class="top">
+    <div class="grow"><h1>{% t "My workspace" "Мой кабинет" %}</h1><span class="hint">{{ unit }}</span></div>
+    {% include "home/year.html" %}
+    <a class="btn" href="/kpis/?year={{ year }}">＋ {% t "Enter result" "Ввести результат" %}</a>
+</div>
+<div class="columns">
+    <div>
+        <section class="sheet">
+            <div class="row"><h2>{% t "My tasks" "Мои задачи" %} <span class="badge submitted">{{ tasks|length }}</span></h2>
+                <a href="/kpis/?year={{ year }}">{% t "All KPIs" "Все показатели" %} →</a>
+            </div>
+            {% for a in tasks %}
+            <div class="task">
+                <span class="task-icon {{ a.workflow }}">
+                    <svg><use href="/static/ui.svg#{% if a.workflow == 'returned' %}undo-2{% elif a.workflow == 'draft' %}file-pen-line{% else %}square-pen{% endif %}"/></svg>
+                </span>
+                <div class="description">
+                    <strong>{{ a.kpi }}</strong>
+                    <small>{{ a.workflow|state }} · {{ a.kpi.code }}</small>
+                    {% if a.reason %}<small>«{{ a.reason|truncatechars:130 }}»</small>
+                    {% elif a.target == None %}<small>{% t "The strategy team has not set a target yet." "План пока не установлен отделом стратегии." %}</small>
+                    {% else %}<small>{% t "Target" "План" %} — {{ a.plan }}{% if a.actual != None %} · {% t "Actual" "Факт" %} — {{ a.fact }}{% endif %}</small>{% endif %}
+                </div>
+                <a href="/item/{{ a.pk }}/{% if a.workflow == 'empty' and a.target != None %}actual/{% endif %}">
+                    {% if a.workflow == "returned" %}{% t "Correct" "Исправить" %}{% elif a.workflow == "draft" %}{% t "Continue" "Продолжить" %}
+                    {% elif a.target == None %}{% t "Open" "Открыть" %}{% else %}{% t "Enter" "Заполнить" %}{% endif %} →
+                </a>
+            </div>
+            {% empty %}<p class="quiet">{% t "All results have been submitted." "Все результаты отправлены." %}</p>{% endfor %}
+        </section>
+        <section class="sheet">
+            <div class="row"><h2>{% t "Recent submissions" "Недавние заявки" %}</h2><a href="/queue/?year={{ year }}">{% t "In progress" "В работе" %} →</a></div>
+            {% if recent %}
+            <div class="scroll"><table>
+                <thead><tr><th>{% t "KPI" "Показатель" %}</th><th>{% t "Updated" "Изменено" %}</th><th>{% t "Status" "Статус" %}</th></tr></thead>
+                <tbody>
+                {% for a in recent %}
+                <tr><td><a href="/item/{{ a.pk }}/">{{ a.kpi }}</a></td><td>{{ a.updated|date:"d.m" }}</td><td><span class="badge {{ a.workflow }}">{{ a.workflow|state }}</span></td></tr>
+                {% endfor %}
+                </tbody>
+            </table></div>
+            {% else %}<p class="quiet">{% t "New submissions will appear here." "Здесь появятся отправленные вами заявки." %}</p>{% endif %}
+        </section>
+    </div>
+    <div>
+        <section class="progress-list">
+            <h2>{% t "Department reporting" "Отчётность отдела" %}</h2>
+            <div class="spread"><b class="big">{{ approved }} {% t "of" "из" %} {{ rows|length }}</b>{{ completed }}</div>
+            <div class="track"><i style="width:{% widthratio approved rows|length 100 %}%"></i></div>
+            <div class="spread">{% t "Approved" "Утверждено" %}<b>{{ approved }}</b></div>
+            <div class="spread">{% t "Awaiting review" "На проверке" %}<b>{{ awaiting }}</b></div>
+            <div class="spread">{% t "Returned" "На доработке" %}<b>{{ returned }}</b></div>
+            <div class="spread">{% t "Drafts" "Черновики" %}<b>{{ drafts }}</b></div>
+            <div class="spread">{% t "No entry" "Нет данных" %}<b>{{ empty }}</b></div>
+        </section>
+        <section class="jumps">
+            <h2>{% t "Quick access" "Быстрый доступ" %}</h2>
+            <a href="/kpis/?year={{ year }}"><svg><use href="/static/icons.svg#kpis"/></svg>{% t "Department KPIs" "Показатели отдела" %}</a>
+            <a href="/history/"><svg><use href="/static/icons.svg#history"/></svg>{% t "Change history" "История изменений" %}</a>
+            <a href="/export/?year={{ year }}&amp;format=xlsx"><svg><use href="/static/ui.svg#download"/></svg>{% t "Download report" "Скачать отчёт" %}</a>
+        </section>
+    </div>
+</div>
+{% endblock %}

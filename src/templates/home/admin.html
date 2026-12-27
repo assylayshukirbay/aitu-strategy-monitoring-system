@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block content %}
+<div class="top">
+    <h1>{% t "Administration" "Администрирование" %}</h1>
+    <a class="btn" href="/people/new/"><svg><use href="/static/ui.svg#user-plus"/></svg>{% t "Add user" "Добавить пользователя" %}</a>
+</div>
+<section class="metrics tiles">
+    <div><a href="/people/">{% t "Users" "Пользователи" %}<b>{{ user_count }}</b></a></div>
+    <div>{% t "Active accounts" "Активные учётные записи" %}<b class="green-num">{{ active_count }}</b></div>
+    <div><a href="/departments/">{% t "Departments" "Подразделения" %}<b>{{ department_count }}</b></a></div>
+    <div><a href="/roles/">{% t "Roles" "Роли" %}<b>{{ role_options|length }}</b></a></div>
+</section>
+<section class="sheet users">
+    <form class="row">
+        <h2>{% t "Users" "Пользователи" %}</h2>
+        <input type="search" name="q" value="{{ q }}" aria-label="{% t 'Search by username' 'Поиск по логину' %}" placeholder="{% t 'Search by username' 'Поиск по логину' %}">
+        <select name="role" aria-label="{% t 'Role' 'Роль' %}" data-auto>
+            <option value="">{% t "All roles" "Все роли" %}</option>
+            {% for code,label in role_options.items %}<option value="{{ code }}" {% if group == code %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <button class="outline" aria-label="{% t 'Search' 'Найти' %}"><svg><use href="/static/ui.svg#search"/></svg></button>
+        {% if group or q %}<a href="/">{% t "Clear" "Сбросить" %}</a>{% endif %}
+    </form>
+    <div class="scroll"><table>
+        <thead><tr>
+            <th>{% t "Username" "Логин" %}</th><th>{% t "Role" "Роль" %}</th>
+            <th>{% t "Department" "Подразделение" %}</th><th>{% t "Account" "Учётная запись" %}</th><th></th>
+        </tr></thead>
+        <tbody>
+        {% for person in people %}
+        <tr>
+            <td><span class="initial">{{ person.username|slice:":2"|upper }}</span>{{ person.username }}</td>
+            <td>{% if person.is_superuser %}{{ "admin"|role_text }}{% else %}{{ person.profile.role|role_text }}{% endif %}</td>
+            <td>{{ person.profile.department|default:"—" }}</td>
+            <td>{% if person.is_active %}<span class="badge met">{% t "Active" "Активна" %}</span>{% else %}<span class="badge">{% t "Disabled" "Отключена" %}</span>{% endif %}</td>
+            <td>{% if not person.is_staff and not person.is_superuser %}<a href="/people/{{ person.pk }}/">{% t "Edit" "Изменить" %}</a>{% elif person == user %}<a href="/profile/">{% t "Profile" "Профиль" %}</a>{% else %}—{% endif %}</td>
+        </tr>
+        {% empty %}<tr><td class="empty" colspan="5">{% t "No matching accounts." "Нет подходящих учётных записей." %}</td></tr>{% endfor %}
+        </tbody>
+    </table></div>
+    {% if people.has_other_pages %}
+    <div class="row">
+        {% if people.has_previous %}<a href="?q={{ q|urlencode }}&amp;role={{ group|urlencode }}&amp;p={{ people.previous_page_number }}">← {% t "Previous" "Назад" %}</a>{% endif %}
+        {{ people.number }} / {{ people.paginator.num_pages }}
+        {% if people.has_next %}<a href="?q={{ q|urlencode }}&amp;role={{ group|urlencode }}&amp;p={{ people.next_page_number }}">{% t "Next" "Далее" %} →</a>{% endif %}
+    </div>
+    {% endif %}
+</section>
+<div class="columns admin">
+    {% include "home/activity.html" %}
+    <section class="jumps">
+        <h2>{% t "Access management" "Управление доступом" %}</h2>
+        <a href="/departments/"><svg><use href="/static/ui.svg#building-2"/></svg>{% t "Departments" "Подразделения" %}</a>
+        <a href="/roles/"><svg><use href="/static/ui.svg#shield-check"/></svg>{% t "Roles & access" "Роли и права" %}</a>
+    </section>
+</div>
+{% endblock %}

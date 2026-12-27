@@ -1,0 +1,15 @@
+{% load ui %}
+<section class="sheet">
+    <div class="row">
+        <h2>{% t "Recent changes" "Последние изменения" %}</h2>
+        <a href="/history/">{% t "History" "История" %} →</a>
+    </div>
+    {% for e in latest %}
+    <div class="activity">
+        {{ e.action|action_text }} · {% if e.annual_id %}<a href="/item/{{ e.annual_id }}/">{{ e.subject }}</a>{% else %}{{ e.subject }}{% endif %}
+        <small>{{ e.actor.username }} · {{ e.time|date:"d.m.Y H:i" }}</small>
+    </div>
+    {% empty %}
+    <p class="quiet">{% t "No changes recorded yet." "Изменений пока нет." %}</p>
+    {% endfor %}
+</section>

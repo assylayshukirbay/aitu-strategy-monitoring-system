@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block content %}
+<div class="top">
+    <h1>{% t "Strategy results" "Итоги по стратегии" %}</h1>
+    {% include "home/year.html" %}
+    <a class="btn" href="/export/?{{ params.urlencode }}&amp;format=xlsx"><svg><use href="/static/ui.svg#download"/></svg>{% t "Download report" "Скачать отчёт" %}</a>
+</div>
+{% if params.department or params.goal or params.status or params.q %}
+<p class="hint">{% t "Filters applied" "Применены фильтры" %} · <a href="/?year={{ year }}">{% t "Clear" "Сбросить" %}</a></p>
+{% endif %}
+<section class="metrics tiles">
+    <div><a href="/reports/?{{ params.urlencode }}">{% t "Total KPIs" "Всего показателей" %}<b>{{ rows|length }}</b></a></div>
+    <div>{% t "Reporting coverage" "Отчётность" %}<b class="blue-num">{{ coverage }}</b></div>
+    <div>{% t "Achieved" "Цель достигнута" %}<b class="green-num">{{ met }}</b></div>
+    <div>{% t "Not reported" "Без результата" %}<b class="gold-num">{{ missing }}</b></div>
+</section>
+<div class="columns results">
+    <section>
+        <h2>{% t "KPI achievement" "Выполнение KPI" %}</h2>
+        <div class="donut-panel">
+            <div class="donut" style="--met:{% widthratio met rows|length 360 %}deg;--reported:{% widthratio reported rows|length 360 %}deg">
+                <div><b class="big">{{ attainment }}</b><small>{% t "achieved" "выполнено" %}</small></div>
+            </div>
+            <div class="grow">
+                <div class="spread"><span><i class="teal"></i>{% t "Achieved" "Достигнуто" %}</span><b>{{ met }}</b></div>
+                <div class="spread"><span><i class="gold"></i>{% t "Not achieved" "Не достигнуто" %}</span><b>{{ unmet }}</b></div>
+                <div class="spread"><span><i></i>{% t "No result" "Нет данных" %}</span><b>{{ missing }}</b></div>
+            </div>
+        </div>
+    </section>
+    {% include "home/progress.html" %}
+</div>
+<section class="sheet">
+    <div class="row">
+        <h2>{% t "Deviations from target" "Отклонения от плана" %}</h2>
+        <a href="/reports/?{{ params.urlencode }}&amp;subset=deviations">{% t "All deviations" "Все отклонения" %} →</a>
+    </div>
+    <div class="scroll"><table>
+        <thead><tr>
+            <th>{% t "KPI" "Показатель" %}</th>
+            <th>{% t "Department" "Подразделение" %}</th>
+            <th>{% t "Target" "План" %}</th><th>{% t "Actual" "Факт" %}</th><th>{% t "Deviation" "Отклонение" %}</th>
+        </tr></thead>
+        <tbody>
+        {% for a in deviations|slice:":3" %}
+        <tr><td><a href="/item/{{ a.pk }}/">{{ a.kpi }}</a></td><td>{{ a.kpi.department }}</td>
+            <td>{{ a.plan }}</td><td>{{ a.fact }}</td><td class="gold-num">{% if a.kpi.kind == "stage" %}{{ a.label }}{% else %}{{ a.delta }}{% endif %}</td>
+        </tr>
+        {% empty %}<tr><td class="empty" colspan="5">{% t "No deviations in the approved results." "Среди утверждённых результатов отклонений нет." %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+</section>
+<p class="hint">{% t "Reporting coverage counts KPIs with an approved result. Achievement is measured against all selected KPIs." "Отчётность — доля KPI с утверждённым результатом. Доля достигнутых KPI рассчитывается по всем выбранным показателям." %}</p>
+{% endblock %}

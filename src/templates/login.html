@@ -1,4 +1,28 @@
-{% extends "base.html" %}{% load ui %}{% block auth %}
-<section class="login"><div class="blue"><div class="pattern"></div><div><small>ASTANA IT UNIVERSITY</small><h1>{% t 'Development strategy' 'Стратегия развития' %}<br>2026–2030</h1></div></div>
-<div class="access"><h1>{% t 'Sign in' 'Вход в систему' %}</h1><p>{% t 'Use your local demo account.' 'Используйте локальную учебную запись.' %}</p>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button>{% t 'Sign in' 'Войти' %}</button></form></div></section>{% endblock %}
+{% extends 'auth.html' %}
+{% load ui %}
+{% block body %}
+<h1>{% t "Sign in" "Вход в систему" %}</h1>
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% if form.errors %}<p class="errorlist" role="alert">{% t "Check your username and password." "Проверьте логин и пароль." %}</p>{% endif %}
+    <label for="username">{% t "Username" "Логин" %}</label>
+    <input id="username" name="username" value="{{ form.username.value|default:'' }}" required autocomplete="username">
+    <label for="password">{% t "Password" "Пароль" %}</label>
+    <div class="password">
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+        <button id="peek" type="button" aria-pressed="false" aria-label="{% t 'Show password' 'Показать пароль' %}">
+            <svg><use href="/static/icons.svg#eye"/></svg>
+        </button>
+    </div>
+    <a class="forgot" href="/reset/">{% t "Forgot password?" "Забыли пароль?" %}</a>
+    <button class="wide">{% t "Sign in" "Войти" %}</button>
+</form>
+<div class="or">{% t "or" "или" %}</div>
+<button class="wide outline" id="sso"><i class="ms"></i>{% t "Sign in with AITU account" "Войти через аккаунт AITU" %}</button>
+<dialog aria-labelledby="sso-title">
+    <h2 id="sso-title">{% t "AITU account" "Корпоративный аккаунт AITU" %}</h2>
+    <p>{% t "University sign-in is not connected in this demo. Use a local demo account." "Университетский вход пока не подключён. Используйте локальную демо-учётную запись." %}</p>
+    <form method="dialog"><button>{% t "Back to sign in" "Вернуться ко входу" %}</button></form>
+</dialog>
+{% endblock %}

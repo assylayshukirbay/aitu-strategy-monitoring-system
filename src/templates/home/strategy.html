@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block content %}
+<div class="top">
+    <h1>{% t "KPI review" "Согласование KPI" %}</h1>
+    {% include 'home/year.html' %}
+    <a class="btn" href="/new/kpi/">＋ {% t "New KPI" "Создать KPI" %}</a>
+</div>
+<section class="metrics tiles">
+    <div><a href="/kpis/?year={{ year }}">{% t "Total KPIs" "Всего KPI" %}<b>{{ rows|length }}</b></a></div>
+    <div><a href="?year={{ year }}&amp;tab=inbox">{% t "Awaiting review" "Ожидают проверки" %}<b class="blue-num">{{ awaiting }}</b></a></div>
+    <div><a href="?year={{ year }}&amp;tab=returned">{% t "Returned" "На доработке" %}<b class="gold-num">{{ returned }}</b></a></div>
+    <div><a href="?year={{ year }}&amp;tab=approved">{% t "Approved" "Утверждено" %}<b class="green-num">{{ approved }}</b></a></div>
+</section>
+<div class="columns">
+    <div>
+        <section class="sheet">
+            <div class="row">
+                <h2>{% t "Review results" "Согласование результатов" %}</h2>
+                <a href="{{ queue_link }}">{% t "View all" "Показать все" %} →</a>
+            </div>
+            <div class="tabs">
+                <a href="?year={{ year }}&amp;tab=inbox" {% if tab == 'inbox' %}aria-current="page"{% endif %}>{% t "Inbox" "Входящие" %} <span>{{ awaiting }}</span></a>
+                <a href="?year={{ year }}&amp;tab=returned" {% if tab == 'returned' %}aria-current="page"{% endif %}>{% t "Returned" "На доработке" %} <span>{{ returned }}</span></a>
+                <a href="?year={{ year }}&amp;tab=approved" {% if tab == 'approved' %}aria-current="page"{% endif %}>{% t "Approved" "Утверждены" %} <span>{{ approved }}</span></a>
+            </div>
+            {% for a in selected %}
+            <div class="review-line">
+                <div class="description">
+                    <strong>{{ a.kpi }}</strong>
+                    <small>{{ a.kpi.code }} · {{ a.kpi.department }}</small>
+                    <small>{{ a.workflow|state }}{% if a.version %} · {{ a.updated|date:"d.m.Y H:i" }}{% endif %}</small>
+                </div>
+                <div><small>{% t "Target" "План" %}</small>{{ a.plan }}</div>
+                <div><small>{% t "Actual" "Факт" %}</small>{{ a.fact }}</div>
+                <a class="btn outline" href="/item/{{ a.pk }}/">{% if tab == 'inbox' %}{% t "Review" "Проверить" %}{% else %}{% t "Open" "Открыть" %}{% endif %}</a>
+            </div>
+            {% empty %}
+            <div class="blank">
+                <svg><use href="/static/icons.svg#queue"/></svg>
+                {% if tab == "inbox" %}
+                    <strong>{% t "No pending results" "Нет заявок на проверку" %}</strong>
+                    <small>{% t "Results submitted by departments for this year will appear here." "Здесь появятся результаты, которые подразделения отправят за выбранный год." %}</small>
+                {% else %}
+                    <strong>{% t "No results at this stage." "На этом этапе нет результатов." %}</strong>
+                {% endif %}
+                <a href="/kpis/?year={{ year }}">{% t "KPI register" "Реестр KPI" %} →</a>
+            </div>
+            {% endfor %}
+        </section>
+    </div>
+    <div>
+        {% include 'home/progress.html' %}
+        {% include 'home/activity.html' %}
+    </div>
+</div>
+{% endblock %}

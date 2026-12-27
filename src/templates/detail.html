@@ -1,8 +1,100 @@
-{% extends "base.html" %}{% load ui %}{% block app %}
-<a href="/kpis/?year={{ r.year }}">← {% t 'KPI register' 'Реестр KPI' %}</a>
-<div class="row"><h1>{{ r.kpi }}</h1>{% if role == 'strategy' %}<a href="/edit/{{ r.kpi.pk }}/">{% t 'Rename' 'Переименовать' %}</a><a class="btn" href="target/">{% t 'Edit target' 'Изменить план' %} · {{ r.year }}</a>{% elif role == 'unit' %}<a class="btn" href="actual/">{% t 'Enter result' 'Внести результат' %} · {{ r.year }}</a>{% endif %}</div>
+{% extends "base.html" %}
+{% load ui %}
+{% block content %}
+<a href="/kpis/?year={{ r.year }}">← {% t "KPI register" "Реестр KPI" %}</a>
+<div class="top">
+    <h1>{{ r.kpi }}</h1>
+    {% if role == "strategy" %}
+        <a class="btn outline" href="/edit/{{ r.kpi_id }}/">{% t "Rename" "Переименовать" %}</a>
+        {% if deletable %}
+            <a class="btn outline" href="/discard/{{ r.kpi_id }}/">{% t "Delete empty KPI" "Удалить пустой KPI" %}</a>
+        {% endif %}
+    {% endif %}
+</div>
 <p>{{ r.kpi.code }} · {{ r.kpi.department }} · {{ r.kpi.goal }}</p>
-<p>{% t 'Initial plan reference' 'Источник исходного плана' %} — {{ r.kpi.source|default:"—" }}. {% if r.kpi.kind == 'stage' %}{% t 'Milestone' 'Этап' %}{% elif r.kpi.direction == 'up' %}{% t 'Higher is better' 'Чем больше, тем лучше' %}{% else %}{% t 'Lower is better' 'Чем меньше, тем лучше' %}{% endif %}</p>
-<div class="panel scroll"><h2>{% t 'Annual results' 'Результаты по годам' %}</h2><table><thead><tr><th>{% t 'Year' 'Год' %}</th><th>{% t 'Target' 'План' %}</th><th>{% t 'Actual' 'Факт' %}</th><th>Δ</th><th>{% t 'Status' 'Статус' %}</th><th>{% t 'Last edit' 'Изменено' %}</th></tr></thead><tbody>
-{% for x in history %}<tr {% if x.pk == r.pk %}class="focus"{% endif %}><td><a href="/item/{{ x.pk }}/">{{ x.year }}</a></td><td>{{ x.plan }}</td><td>{{ x.fact }}</td><td>{{ x.delta }}</td><td><span class="badge {{ x.status }}">{{ x.label }}</span></td><td>{% if x.author %}{{ x.author }} · {{ x.updated|date:"d.m.Y H:i" }}{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>
-<p>{% t 'Select a year to open that record. Δ = actual minus target.' 'Выберите год для работы с записью. Δ = факт минус план.' %}</p>{% endblock %}
+<section>
+    <div class="row">
+        <h2>{{ r.year }} · {% if r.kpi.kind == "stage" %}{% t "Milestone" "Этап" %}
+            {% elif r.kpi.direction == "up" %}{% t "Minimum target" "Минимальное значение" %}
+            {% else %}{% t "Upper limit" "Верхняя граница" %}{% endif %}</h2>
+        {% if not published %}<span class="badge {{ r.workflow }}">{{ r.workflow|state }}</span>{% endif %}
+        <span class="badge {{ r.status }}">{{ r.label }}</span>
+    </div>
+    <div class="values">
+        <div>{% t "Target" "План" %}<b>{{ r.plan }}</b></div>
+        {% if not published %}<div>{% t "Current entry" "Текущее значение" %}<b>{{ r.fact }}</b></div>{% endif %}
+        <div>{% t "Approved actual" "Утверждённый факт" %}<b>{{ r.published_fact }}</b></div>
+        <div>{% t "Actual − target" "Факт − план" %}<b>{{ r.delta }}</b></div>
+    </div>
+    {% if not published and r.workflow == 'returned' %}
+        <p class="callout"><strong>{% t "Reason for return" "Причина возврата" %}</strong><br>{{ correction.note }}</p>
+    {% endif %}
+    {% if role == "unit" %}
+        {% if not r.locked %}
+        <div class="row">
+            <a class="btn outline" href="/item/{{ r.pk }}/actual/">{% t "Enter result" "Ввести результат" %}</a>
+            {% if r.workflow == "draft" or r.workflow == "returned" %}
+            {% if r.target != None %}
+            <form method="post" action="/item/{{ r.pk }}/flow/submit/">
+                {% csrf_token %}
+                <input type="hidden" name="version" value="{{ r.version }}">
+                <button>{% t "Submit for review" "Отправить на проверку" %}</button>
+            </form>
+            {% else %}<p>{% t "A target is required before submission." "Перед отправкой нужен план." %}</p>{% endif %}
+            {% endif %}
+        </div>
+        {% else %}<p>{% t "Editing will be available after review." "Редактирование доступно после проверки." %}</p>{% endif %}
+    {% elif role == "strategy" %}
+        {% if r.workflow == "submitted" %}
+        <form method="post" action="/item/{{ r.pk }}/flow/review/">
+            {% csrf_token %}
+            <input type="hidden" name="version" value="{{ r.version }}">
+            <button>{% t "Start review" "Взять на проверку" %}</button>
+        </form>
+        {% elif r.workflow == "review" %}
+        <form method="post" action="/item/{{ r.pk }}/flow/return/">
+            {% csrf_token %}
+            <input type="hidden" name="version" value="{{ r.version }}">
+            <label>{% t "Comment (required for a return)" "Комментарий (обязателен при возврате)" %}
+                <textarea maxlength="800" name="note" required></textarea>
+            </label>
+            <div class="row">
+                <button formaction="/item/{{ r.pk }}/flow/approve/" formnovalidate>{% t "Approve" "Утвердить" %}</button>
+                <button class="outline">{% t "Return for correction" "Вернуть на доработку" %}</button>
+            </div>
+        </form>
+        {% else %}
+        <a class="btn outline" href="/item/{{ r.pk }}/target/">{% t "Edit target" "Изменить план" %}</a>
+        {% endif %}
+    {% endif %}
+</section>
+<section class="sheet">
+    <div class="row"><h2>{% t "Results by year" "Результаты по годам" %}</h2></div>
+    <div class="scroll">
+    <table>
+        <thead><tr>
+            <th>{% t "Year" "Год" %}</th><th>{% t "Target" "План" %}</th>
+            <th>{% t "Actual" "Факт" %}</th><th>{% t "Deviation" "Отклонение" %}</th>
+            <th>{% t "Status" "Статус" %}</th>
+            {% if not published %}<th>{% t "Review" "Проверка" %}</th>{% endif %}
+        </tr></thead>
+        <tbody>
+        {% for a in history %}
+        <tr {% if a.pk == r.pk %}class="focus"{% endif %}>
+            <td><a href="/item/{{ a.pk }}/">{{ a.year }}</a></td>
+            <td>{{ a.plan }}</td><td>{{ a.fact }}</td><td>{{ a.delta }}</td>
+            <td><span class="badge {{ a.status }}">{{ a.label }}</span></td>
+            {% if not published %}<td>{{ a.workflow|state }}</td>{% endif %}
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+{% if not published %}
+<section>
+    <h2>{% t "Change history" "История изменений" %} · {{ r.year }}</h2>
+    {% include "events.html" %}
+</section>
+{% endif %}
+{% endblock %}
