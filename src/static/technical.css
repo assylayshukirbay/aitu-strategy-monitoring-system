@@ -1,0 +1,30 @@
+@font-face {
+  font-family: Inter;
+  src: url("fonts/Inter_400Regular.ttf");
+}
+html[data-theme], :root {
+  --font-family-primary: Inter, Arial, sans-serif;
+  --header-bg: #0d2c49;
+  --header-color: white;
+  --header-branding-color: white;
+  --breadcrumbs-bg: #204a75;
+  --primary: #204a75;
+  --secondary: #0d2c49;
+  --button-bg: #0756b6;
+  --default-button-bg: #0756b6;
+  --button-hover-bg: #034292;
+  --default-button-hover-bg: #034292;
+}
+#header .identity {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font-size: 18px;
+  color: white;
+}
+.identity img {
+  width: 98px;
+  padding: 4px 7px;
+  background: white;
+  border-radius: 5px;
+}

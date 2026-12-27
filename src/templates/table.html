@@ -1,2 +1,33 @@
-{% load ui %}<div class="scroll"><table><thead><tr><th>KPI</th><th>{% t 'Department' 'Отдел' %}</th><th>{% t 'Target' 'План' %}</th><th>{% t 'Actual' 'Факт' %}</th><th>{% t 'Status' 'Статус' %}</th></tr></thead>
-<tbody>{% for r in items %}<tr><td><small>{{ r.kpi.code }}</small><a href="/item/{{ r.pk }}/">{{ r.kpi }}</a></td><td>{{ r.kpi.department }}</td><td>{{ r.plan }}</td><td>{{ r.fact }}</td><td><span class="badge {{ r.status }}">{{ r.label }}</span></td></tr>{% empty %}<tr><td colspan="5">{% t 'No matching records.' 'Нет подходящих записей.' %}</td></tr>{% endfor %}</tbody></table></div>
+{% load ui %}
+<div class="scroll">
+<table>
+    <thead>
+    <tr>
+        <th>{% t "Indicator" "Показатель" %}</th>
+        {% if role != "unit" %}<th>{% t "Department" "Подразделение" %}</th>{% endif %}
+        {% if page == 'queue' %}<th>{% t "Year" "Год" %}</th>{% endif %}
+        <th>{% t "Target" "План" %}</th>
+        <th>{% t "Actual" "Факт" %} {% if compare %}{{ year }}{% endif %}</th>
+        {% if compare %}<th>{% t "Actual" "Факт" %} {{ compare }}</th>{% endif %}
+        <th>{% t "Status" "Статус" %}</th>
+        {% if not published %}<th>{% t "Review" "Проверка" %}</th>{% endif %}
+    </tr>
+    </thead>
+    <tbody>
+    {% for a in rows %}
+    <tr>
+        <td><a href="/item/{{ a.pk }}/">{{ a.kpi }}</a>{% if page != "home" %}<small>{{ a.kpi.code }}</small>{% endif %}</td>
+        {% if role != "unit" %}<td>{{ a.kpi.department }}</td>{% endif %}
+        {% if page == 'queue' %}<td>{{ a.year }}</td>{% endif %}
+        <td>{{ a.plan }}</td>
+        <td>{{ a.fact }}</td>
+        {% if compare %}<td>{{ a.previous }}</td>{% endif %}
+        <td><span class="badge {{ a.status }}">{{ a.label }}</span></td>
+        {% if not published %}<td><span class="badge {{ a.workflow }}">{{ a.workflow|state }}</span></td>{% endif %}
+    </tr>
+    {% empty %}
+    <tr><td colspan="8" class="empty">{% t "No matching entries" "Нет записей для отображения" %}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>

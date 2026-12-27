@@ -1,0 +1,19 @@
+{% load ui i18n %}
+{% get_current_language as lang %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% t "Account access" "Доступ к системе" %} · AITU</title>
+    <link rel="stylesheet" href="/static/main.css?v=2.1">
+    <script defer src="/static/app.js?v=2.1"></script>
+</head>
+<body class="auth">
+    <div class="corner">{% include 'language.html' %}</div>
+    <main class="access">
+        <img class="logo" src="/static/brand.jpg" alt="Astana IT University">
+        {% block body %}{% endblock %}
+    </main>
+</body>
+</html>

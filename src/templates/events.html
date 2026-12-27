@@ -1,0 +1,16 @@
+{% load ui %}
+{% for e in trail %}
+<article>
+    <div>
+        <strong>{{ e.action|action_text }}</strong>
+        {% if e.annual_id %}<a href="/item/{{ e.annual_id }}/">{{ e.subject }}</a>{% else %}{{ e.subject }}{% endif %}
+        <small>{{ e.actor.username }} · {{ e.time|date:"d.m.Y H:i" }}</small>
+    </div>
+    <div>
+        {% if e.before or e.after %}{{ e.before|state|default:"—" }} → {{ e.after|state|default:"—" }}{% endif %}
+        {% if e.note %}<p>{{ e.note }}</p>{% endif %}
+    </div>
+</article>
+{% empty %}
+<p class="hint">{% t "No changes recorded." "Изменений пока нет." %}</p>
+{% endfor %}

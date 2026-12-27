@@ -1,0 +1,12 @@
+{% load ui %}
+<form class="period">
+    {% if tab %}<input type="hidden" name="tab" value="{{ tab }}">{% endif %}
+    {% if params.department %}<input type="hidden" name="department" value="{{ params.department }}">{% endif %}
+    <label class="year">
+        <svg><use href="/static/ui.svg#calendar-days"/></svg>
+        <select name="year" aria-label="{% t 'Year' 'Год' %}" data-auto>
+            {% for y in years %}<option {% if year == y %}selected{% endif %}>{{ y }}</option>{% endfor %}
+        </select>
+    </label>
+    <noscript><button>OK</button></noscript>
+</form>

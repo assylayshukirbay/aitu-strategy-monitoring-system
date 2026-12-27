@@ -212,8 +212,20 @@ DATA = [
 class Command(BaseCommand):
     help = "Seed local examples without replacing edits. Each new login gets a random password."
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--if-empty",
+            action="store_true",
+            help="Skip any database that already contains indicators.",
+        )
+
     @transaction.atomic
     def handle(self, *args, **options):
+        if options.get("if_empty") and KPI.objects.exists():
+            self.stdout.write(
+                "Existing project found. All data and passwords preserved."
+            )
+            return
         units = []
         for de, dr, ge, gr in GROUPS:
             units.append(
@@ -246,6 +258,9 @@ class Command(BaseCommand):
                         target=target,
                         actual=sample if year == 2026 else None,
                     )
+                    if row.actual is not None:
+                        row.published = row.actual
+                        row.workflow = "approved"
                     row.full_clean()
                     row.save()
         for role in ["admin", "strategy", "unit", "management"]:
@@ -253,9 +268,13 @@ class Command(BaseCommand):
                 continue
             password = secrets.token_urlsafe(12)
             if role == "admin":
-                User.objects.create_superuser(role, password=password)
+                User.objects.create_superuser(
+                    role, password=password, email=f"{role}@aitu.example"
+                )
             else:
-                user = User.objects.create_user(role, password=password)
+                user = User.objects.create_user(
+                    role, password=password, email=f"{role}@aitu.example"
+                )
                 Profile.objects.create(
                     user=user,
                     role=role,

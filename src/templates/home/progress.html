@@ -1,0 +1,21 @@
+{% load ui %}
+<section class="progress-list">
+    <div class="row">
+        {% if role == "management" %}
+        <h2>{% t "KPIs achieved by department" "Достигнутые KPI по отделам" %}</h2>
+        <a href="/overview/?year={{ year }}">{% t "Overview" "Обзор" %} →</a>
+        {% else %}<h2>{% t "Approvals by department" "Утверждено по отделам" %}</h2>{% endif %}
+    </div>
+    {% for item in chart %}
+    <a class="ratio" href="/{% if role == 'management' %}reports{% else %}kpis{% endif %}/?year={{ year }}&amp;department={{ item.dep.pk }}">
+        <div class="spread">
+            <span>{{ item.dep }}</span>
+            <b>{% if role == "management" %}{{ item.met }}{% else %}{{ item.approved }}{% endif %} {% t "of" "из" %} {{ item.total }}</b>
+        </div>
+        <div class="track">
+            {% if role == "management" %}<i class="teal" style="width:{% widthratio item.met item.total 100 %}%"></i>
+            {% else %}<i style="width:{% widthratio item.approved item.total 100 %}%"></i>{% endif %}
+        </div>
+    </a>
+    {% empty %}<p class="hint">{% t "No indicators" "Нет показателей" %}</p>{% endfor %}
+</section>

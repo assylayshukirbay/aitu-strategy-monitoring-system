@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block content %}
+<h1>{% t "Action unavailable" "Действие недоступно" %}</h1>
+<section>
+    <p>{{ explanation }}</p>
+    <a href="/kpis/">{% t "KPI register" "Реестр KPI" %} →</a>
+</section>
+{% endblock %}

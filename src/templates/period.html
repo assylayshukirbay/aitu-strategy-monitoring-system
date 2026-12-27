@@ -1,0 +1,19 @@
+{% load ui %}
+{% if page == "home" or page == "goals" %}<form class="period">{% endif %}
+<label><span>{% t "Year" "Год" %}</span>
+    <select name="year" {% if page == "home" or page == "goals" %}data-auto{% endif %}>
+        {% if page == "queue" %}<option value="">{% t "All years" "Все годы" %}</option>{% endif %}
+        {% for y in years %}
+            <option {% if year == y and page != "queue" or params.year == y|stringformat:"s" %}selected{% endif %}>{{ y }}</option>
+        {% endfor %}
+    </select>
+</label>
+{% if role != 'unit' and page != 'goals' %}
+<label><span>{% t "Department" "Подразделение" %}</span>
+    <select name="department" {% if page == "home" %}data-auto{% endif %}>
+        <option value="">{% t "All departments" "Все подразделения" %}</option>
+        {% for d in deps %}<option value="{{ d.pk }}" {% if params.department == d.pk|stringformat:"s" %}selected{% endif %}>{{ d }}</option>{% endfor %}
+    </select>
+</label>
+{% endif %}
+{% if page == "home" or page == "goals" %}<noscript><button>OK</button></noscript></form>{% endif %}

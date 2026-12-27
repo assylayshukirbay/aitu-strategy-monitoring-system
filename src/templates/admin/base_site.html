@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% load ui static %}
+{% block title %}{{ title }} · AITU{% endblock %}
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'technical.css' %}">
+{% endblock %}
+{% block branding %}
+    <a href="/" class="identity">
+        <img src="{% static 'brand.jpg' %}" alt="AITU">
+        {% t "System administration" "Администрирование системы" %}
+    </a>
+{% endblock %}
+{% block nav-global %}
+    <a href="/people/">{% t "Manage users" "Пользователи" %}</a>
+{% endblock %}

@@ -1,5 +1,24 @@
-{% extends "base.html" %}{% load ui %}{% block app %}
-<div class="panel entry"><h1>{{ title }}</h1>
-{% if r %}<p>{{ r.year }} · {{ r.kpi.code }} · {% t 'Target' 'План' %} {{ r.plan }} · {% t 'Actual' 'Факт' %} {{ r.fact }}</p><p>{% t 'A blank entry clears this value.' 'Пустое поле удаляет значение.' %} {% if r.kpi.ceiling %}0–{{ r.kpi.ceiling }}%{% elif r.kpi.kind == 'count' %}{% t 'Whole numbers only.' 'Только целые числа.' %}{% endif %}</p>{% endif %}
-<form method="post">{% csrf_token %}{{ form.as_p }}<div class="row"><button>{% t 'Save' 'Сохранить' %}</button><a href="{% if r %}/item/{{ r.pk }}/{% else %}/kpis/{% endif %}">{% t 'Cancel' 'Отменить' %}</a></div></form>{% if form.instance.pk and not form.instance.source %}<p><a href="/discard/{{ form.instance.pk }}/">{% t "Delete empty draft" "Удалить пустой черновик" %}</a></p>{% endif %}</div>
+{% extends "base.html" %}
+{% load ui %}
+{% block content %}
+<h1>{{ title }}</h1>
+<section class="entry">
+    {% if r %}
+    <h2>{{ r.kpi.code }} · {{ r.year }}</h2>
+    <p>{% t "Target" "План" %} {{ r.plan }} · {% t "Approved" "Утверждено" %} {{ r.published_fact }}</p>
+    {% if field == "target" and r.published != None %}
+    <p class="callout">{% t "Changing the target withdraws the current result from reporting until it is approved again." "При изменении плана результат исчезнет из отчётов до повторного утверждения." %}</p>
+    {% endif %}
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {% if r %}<input type="hidden" name="version" value="{{ r.version }}">{% endif %}
+        {{ extra.as_p }}
+        {{ form.as_p }}
+        <div class="row">
+            <button>{% if field == "actual" %}{% t "Save draft" "Сохранить черновик" %}{% else %}{% t "Save" "Сохранить" %}{% endif %}</button>
+            <a class="btn outline" href="{% if r %}/item/{{ r.pk }}/{% else %}/{{ page }}/{% endif %}">{% t "Cancel" "Отмена" %}</a>
+        </div>
+    </form>
+</section>
 {% endblock %}

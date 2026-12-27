@@ -73,6 +73,26 @@ class Annual(models.Model):
     year = models.PositiveSmallIntegerField()
     target = models.DecimalField(max_digits=12, decimal_places=2, blank=True, null=True)
     actual = models.DecimalField(max_digits=12, decimal_places=2, blank=True, null=True)
+    # The last published result remains visible while a revision is reviewed.
+    published = models.DecimalField(
+        max_digits=12, decimal_places=2, null=True, blank=True
+    )
+    workflow = models.CharField(
+        max_length=12,
+        default="empty",
+        choices=[
+            ("empty", "Empty"),
+            ("draft", "Draft"),
+            ("submitted", "Submitted"),
+            ("review", "Under review"),
+            ("returned", "Returned"),
+            ("approved", "Approved"),
+        ],
+    )
+    version = models.PositiveIntegerField(default=0)
+    submitter = models.ForeignKey(
+        User, null=True, blank=True, related_name="+", on_delete=models.SET_NULL
+    )
     author = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL)
     updated = models.DateTimeField(auto_now=True)
 
@@ -117,3 +137,48 @@ class Annual(models.Model):
             if self.kpi.kind == "percent"
             else ""
         )
+
+    @property
+    def published_fact(self):
+        return self.fmt(self.published)
+
+    @property
+    def locked(self):
+        return self.workflow in ("submitted", "review")
+
+
+class Event(models.Model):
+    """An append-only record of an action in the monitoring application."""
+
+    annual = models.ForeignKey(Annual, null=True, blank=True, on_delete=models.SET_NULL)
+    actor = models.ForeignKey(User, null=True, on_delete=models.SET_NULL)
+    department = models.ForeignKey(Department, null=True, on_delete=models.SET_NULL)
+    subject = models.CharField(max_length=240)
+    action = models.CharField(max_length=32)
+    before = models.TextField(blank=True)
+    after = models.TextField(blank=True)
+    note = models.CharField(max_length=800, blank=True)
+    time = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-time", "-pk"]
+
+
+class Notification(models.Model):
+    """A personal receipt for an event. Reading it does not affect the workflow."""
+
+    recipient = models.ForeignKey(User, on_delete=models.CASCADE)
+    role = models.CharField(max_length=15)
+    event = models.ForeignKey(Event, on_delete=models.CASCADE)
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-event_id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["recipient", "event"], name="one_receipt_per_user"
+            )
+        ]
+        indexes = [
+            models.Index(fields=["recipient", "role", "read_at"], name="inbox_by_user")
+        ]

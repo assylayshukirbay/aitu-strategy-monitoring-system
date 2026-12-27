@@ -1,0 +1,5 @@
+{% load ui %}
+<form class="read-all" method="post" action="/notifications/read-all/">
+    {% csrf_token %}
+    <button>{% t "Mark all as read" "Прочитать все" %}</button>
+</form>

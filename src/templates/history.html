@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block content %}
+<h1>{% t "Change history" "История изменений" %}</h1>
+<form class="filters">
+    <label>{% t "Search" "Поиск" %}
+        <input type="search" name="q" value="{{ q }}" placeholder="{% t 'KPI, user or note' 'KPI, логин или комментарий' %}">
+    </label>
+    <label>{% t "Action" "Действие" %}
+        <select name="action">
+            <option value="">{% t "All actions" "Все действия" %}</option>
+            {% for k,v in options.items %}<option value="{{ k }}" {% if k == key %}selected{% endif %}>{{ v }}</option>{% endfor %}
+        </select>
+    </label>
+    <button>{% t "Apply" "Применить" %}</button>
+    <a href="/history/" class="btn outline">{% t "Clear" "Сбросить" %}</a>
+</form>
+<section>{% include "events.html" %}</section>
+<div class="row">
+    {% if trail.has_previous %}<a href="?p={{ trail.previous_page_number }}&q={{ q|urlencode }}&action={{ key }}">← {% t "Previous" "Назад" %}</a>{% endif %}
+    {{ trail.number }} / {{ trail.paginator.num_pages }}
+    {% if trail.has_next %}<a href="?p={{ trail.next_page_number }}&q={{ q|urlencode }}&action={{ key }}">{% t "Next" "Вперёд" %} →</a>{% endif %}
+</div>
+{% endblock %}

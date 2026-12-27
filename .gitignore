@@ -222,3 +222,7 @@ __marimo__/
 .idea/
 *.sqlite3
 .localkey
+*.sqlite3-*
+*.bak
+*.env
+.venv*/

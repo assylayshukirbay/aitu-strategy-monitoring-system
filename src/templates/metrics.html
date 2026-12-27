@@ -1,0 +1,7 @@
+{% load ui %}
+<section class="metrics">
+    <div>{% t "Total KPIs" "Всего KPI" %}<b>{{ rows|length }}</b></div>
+    <div>{% t "Reported" "Есть данные" %}<b>{{ reported }}</b></div>
+    <div>{% t "Achieved" "Достигнуто" %}<b>{{ met }}</b></div>
+    <div>{% t "Not reported" "Нет данных" %}<b>{{ missing }}</b></div>
+</section>

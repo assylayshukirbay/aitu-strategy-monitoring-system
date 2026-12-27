@@ -134,3 +134,9 @@ if os.getenv("DB_ENGINE", "sqlite") == "postgres":
             for k in ("NAME", "USER", "PASSWORD", "HOST", "PORT")
         },
     }
+
+# Local demonstration only. Reset links appear in the server console.
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+DEFAULT_FROM_EMAIL = "no-reply@aitu.example"
+PASSWORD_RESET_TIMEOUT = 1800
+TEMPLATES[0]["OPTIONS"]["context_processors"].append("monitoring.navigation.sidebar")
